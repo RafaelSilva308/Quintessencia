@@ -1,6 +1,6 @@
-import abacaxi from '../assets/bottles/abacaxi-hortela.jpg'
-import maracuja from '../assets/bottles/maracuja.jpg'
-import happiness from '../assets/bottles/happiness.jpg'
+import abacaxi from '../assets/bottles/abacaxi-hortela.png'
+import maracuja from '../assets/bottles/maracuja.png'
+import happiness from '../assets/bottles/happiness.png'
 
 export const slides = [
   {

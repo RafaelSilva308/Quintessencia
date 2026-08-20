@@ -6,14 +6,15 @@ import ShopButton from './ShopButton'
 import Controls from './Controls'
 
 const AUTOPLAY_MS = 6500
-const TRANSITION_MS = 800
-
-const FEATHER_MASK =
-  'radial-gradient(ellipse 60% 56% at 50% 46%, black 48%, black 60%, transparent 90%)'
+const TRANSITION_MS = 900
+const WIPE_EASE = [0.76, 0, 0.24, 1]
 
 export default function Carousel() {
   const [index, setIndex] = useState(0)
   const [direction, setDirection] = useState(1)
+  // the base ambient color only updates once the wipe finishes, so the outgoing
+  // color stays put underneath while the incoming color sweeps in over it
+  const [baseAmbient, setBaseAmbient] = useState(slides[0].ambient)
   const containerRef = useRef(null)
   const timerRef = useRef(null)
   const hoveringRef = useRef(false)
@@ -86,30 +87,53 @@ export default function Carousel() {
       onPointerLeave={handlePointerLeave}
       onPointerEnter={() => (hoveringRef.current = true)}
       onMouseLeave={() => (hoveringRef.current = false)}
-      style={{ backgroundColor: current.ambient }}
-      className="relative flex min-h-screen w-full flex-col overflow-hidden transition-colors duration-700 ease-in-out"
+      style={{ backgroundColor: baseAmbient }}
+      className="relative flex min-h-screen w-full flex-col overflow-hidden"
     >
+      {/* ambient background, wipes in from the leading edge on every slide change;
+          the base color above only catches up once the wipe finishes */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <AnimatePresence>
+          <motion.div
+            key={current.id}
+            className="absolute inset-0"
+            style={{ backgroundColor: current.ambient }}
+            initial={{ clipPath: direction > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }}
+            animate={{
+              clipPath: 'inset(0 0% 0 0%)',
+              transition: { duration: TRANSITION_MS / 1000, ease: WIPE_EASE },
+            }}
+            exit={{ opacity: 0, transition: { duration: 0.05 } }}
+            onAnimationComplete={() => setBaseAmbient(current.ambient)}
+          />
+        </AnimatePresence>
+      </div>
+
       <Header color={current.ink} />
 
-      {/* giant flavor watermark, behind the product */}
+      {/* giant flavor watermark, behind the product — wipes in with the background */}
       <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden">
-        <AnimatePresence mode="wait">
-          <motion.h1
+        <AnimatePresence>
+          <motion.div
             key={current.id}
-            initial={{ opacity: 0, x: direction * 90 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -direction * 90 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display select-none text-center font-semibold uppercase"
-            style={{
-              color: current.ink,
-              opacity: 0.14,
-              fontSize: 'clamp(5rem, 19vw, 15.5rem)',
-              lineHeight: 0.9,
-            }}
+            className="absolute inset-0 flex items-center justify-center overflow-hidden"
+            initial={{ clipPath: direction > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }}
+            animate={{ clipPath: 'inset(0 0% 0 0%)' }}
+            exit={{ clipPath: direction > 0 ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)' }}
+            transition={{ duration: TRANSITION_MS / 1000, ease: WIPE_EASE, delay: 0.06 }}
           >
-            {watermark}
-          </motion.h1>
+            <h1
+              className="font-display select-none text-center font-semibold uppercase"
+              style={{
+                color: current.ink,
+                opacity: 0.14,
+                fontSize: 'clamp(5rem, 19vw, 15.5rem)',
+                lineHeight: 0.9,
+              }}
+            >
+              {watermark}
+            </h1>
+          </motion.div>
         </AnimatePresence>
       </div>
 
@@ -125,13 +149,11 @@ export default function Carousel() {
               x: photoX,
               y: photoY,
               rotate: photoRotate,
-              maskImage: FEATHER_MASK,
-              WebkitMaskImage: FEATHER_MASK,
             }}
-            initial={{ opacity: 0, scale: 0.9, y: 24 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.94, y: -16 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, scale: 0.88, x: direction * 70 }}
+            animate={{ opacity: 1, scale: 1, x: 0 }}
+            exit={{ opacity: 0, scale: 0.88, x: -direction * 70 }}
+            transition={{ duration: 0.55, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
             className="no-select h-[52vh] w-auto object-contain sm:h-[60vh] lg:h-[70vh]"
           />
         </AnimatePresence>
