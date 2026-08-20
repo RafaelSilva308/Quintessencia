@@ -123,11 +123,10 @@ export default function Carousel() {
             transition={{ duration: TRANSITION_MS / 1000, ease: WIPE_EASE, delay: 0.06 }}
           >
             <h1
-              className="font-display select-none text-center font-semibold uppercase"
+              className="font-display select-none whitespace-nowrap text-center text-[2.75rem] font-semibold uppercase sm:text-[4.5rem] md:text-[6rem] lg:text-[9rem] xl:text-[12rem] 2xl:text-[15.5rem]"
               style={{
                 color: current.ink,
                 opacity: 0.14,
-                fontSize: 'clamp(5rem, 19vw, 15.5rem)',
                 lineHeight: 0.9,
               }}
             >

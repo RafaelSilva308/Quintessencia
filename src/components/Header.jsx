@@ -1,4 +1,4 @@
-const NAV = ['Sabores', 'Sobre', 'Onde Encontrar', 'Blog', 'Contato']
+const NAV = ['Sabores', 'Sobre', 'Onde Encontrar', 'Contato']
 
 export default function Header({ color }) {
   return (
@@ -20,16 +20,6 @@ export default function Header({ color }) {
           </a>
         ))}
       </nav>
-
-      <div className="hidden items-center gap-3 text-[15px] font-medium md:flex">
-        <a href="#" onClick={(e) => e.preventDefault()}>
-          Carrinho
-        </a>
-        <span className="opacity-50">|</span>
-        <a href="#" onClick={(e) => e.preventDefault()}>
-          Entrar
-        </a>
-      </div>
     </header>
   )
 }
