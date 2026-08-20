@@ -71,7 +71,7 @@ export default function AboutSection() {
               {/* Floating Parallax Badge 1 */}
               <motion.div
                 style={{ y: yCard }}
-                className="absolute -bottom-6 -left-4 sm:-left-8 rounded-2xl border border-white/15 bg-stone-900/90 p-4 shadow-2xl backdrop-blur-xl max-w-[220px]"
+                className="absolute -top-6 -left-4 sm:-left-8 rounded-2xl border border-white/15 bg-stone-900/90 p-4 shadow-2xl backdrop-blur-xl max-w-[220px]"
               >
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 text-amber-400">
